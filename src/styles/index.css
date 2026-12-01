@@ -1,0 +1,127 @@
+/* Latin-only variable fonts, self-hosted (no Google Fonts request, no render-blocking third party). */
+@font-face {
+  font-family: 'Inter Variable'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Bitter Variable'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url('@fontsource-variable/bitter/files/bitter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Sora Variable'; font-style: normal; font-display: swap; font-weight: 100 800;
+  src: url('@fontsource-variable/sora/files/sora-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Design tokens (RGB triplets so Tailwind alpha works) ---------- */
+:root {
+  --page: 255 255 255;
+  --surface: 255 255 255;
+  --sand: 250 246 238;
+  --sand2: 243 234 216;
+  --ink: 15 23 42;
+  --muted: 100 109 128;
+  --line: 233 228 218;
+  --gold: 176 125 23;
+  --goldsoft: 224 178 74;
+  --navy: 11 21 48;
+}
+
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    transition: background-color .3s ease, color .3s ease;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid rgb(var(--goldsoft)); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: rgb(224 178 74 / .35); }
+}
+
+@layer components {
+  .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.18em] text-gold; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[.97]; }
+  .btn-primary { @apply bg-navy text-white shadow-lift hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgb(11_21_48/.55)]; }
+  [data-theme='dark'] .btn-primary { @apply text-night; }
+  .btn-ghost { @apply border border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-goldsoft; }
+  .btn-gold { @apply bg-goldsoft text-night shadow-lift hover:-translate-y-0.5 hover:brightness-105; }
+  .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .section { @apply py-16 md:py-24; }
+}
+
+/* ---------- Scroll reveal (driven by <Reveal/>) ---------- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Hero ---------- */
+.hero-wordmark {
+  font-family: 'Sora Variable', 'Inter Variable', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  /* layer 1: code symbols (set from JS as --glyphs), layer 2: gold gradient */
+  background-image: var(--glyphs), linear-gradient(180deg, #f8dc86 0%, #dcaa3b 48%, #a97817 100%);
+  background-size: 240px 240px, 100% 100%;
+  /* the important part: cut the background to the letter shapes */
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: glyph-drift 22s linear infinite;
+}
+.hero-wordmark.is-paused { animation-play-state: paused; }
+/* letters glow red while a laser leaves them (class toggled by HeroStage) */
+.hero-wordmark { transition: filter .12s ease-out; }
+.hero-wordmark.is-firing { filter: drop-shadow(0 0 6px rgba(255, 70, 90, .6)) brightness(1.08); }
+@keyframes glyph-drift { to { background-position: 240px 240px, 0 0; } }
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / .035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%);
+}
+.shimmer { background-size: 200% 100%; animation: shimmer 6s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* ---------- Giant footer watermark ---------- */
+.watermark {
+  font-family: 'Bitter Variable', Georgia, serif; font-weight: 700;
+  background: linear-gradient(180deg, rgb(var(--goldsoft) / .22), transparent 85%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  user-select: none; pointer-events: none;
+}
+
+/* ---------- Graph edges ---------- */
+.edge { stroke-dasharray: 5 5; animation: dash 1.4s linear infinite; }
+.is-paused .edge { animation-play-state: paused; } /* set by useSvgAnimation when off-screen */
+
+/* Pause decorative infinite animations when the user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Form controls ---------- */
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-line bg-page px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 transition duration-200;
+  }
+  .input:hover { border-color: rgb(var(--goldsoft) / .6); }
+  .input:focus { outline: none; border-color: rgb(var(--goldsoft)); box-shadow: 0 0 0 3px rgb(224 178 74 / .2); }
+  .input[aria-invalid='true'] { border-color: #e5484d; box-shadow: 0 0 0 3px rgb(229 72 77 / .12); }
+}
+
+/* ---------- Skeleton loading ---------- */
+.skeleton {
+  border-radius: .5rem;
+  background: linear-gradient(90deg, rgb(var(--sand2) / .75) 25%, rgb(var(--sand)) 50%, rgb(var(--sand2) / .75) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
