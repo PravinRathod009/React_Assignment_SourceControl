@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import HeroStage from '../components/home/hero/HeroStage'
+import TrustOrbitSection from '../components/home/TrustOrbitSection'
 import TrustSection from '../components/home/TrustSection'
 import WhySection from '../components/home/WhySection'
 import HowSection from '../components/home/HowSection'
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <>
       <HeroStage />
+      <TrustOrbitSection />
       <TrustSection />
       <WhySection />
       <HowSection />

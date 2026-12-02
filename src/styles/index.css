@@ -32,7 +32,6 @@
   --navy: 11 21 48;
 }
 
-
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
@@ -49,7 +48,6 @@
   .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.18em] text-gold; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[.97]; }
   .btn-primary { @apply bg-navy text-white shadow-lift hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgb(11_21_48/.55)]; }
-  [data-theme='dark'] .btn-primary { @apply text-night; }
   .btn-ghost { @apply border border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-goldsoft; }
   .btn-gold { @apply bg-goldsoft text-night shadow-lift hover:-translate-y-0.5 hover:brightness-105; }
   .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
@@ -101,6 +99,26 @@
 /* ---------- Graph edges ---------- */
 .edge { stroke-dasharray: 5 5; animation: dash 1.4s linear infinite; }
 .is-paused .edge { animation-play-state: paused; } /* set by useSvgAnimation when off-screen */
+
+/* ---------- AI Trust diagram (components/graphics/TrustOrbit.jsx) ----------
+   The entrance plays once when <Reveal/> adds `.in`; the idle motion loops. SVG <animateMotion> dots live in the JSX. */
+.to-svg { overflow: visible; }
+.to-svg .to-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }          /* line starts "undrawn" (pathLength=1) */
+.to-svg .to-pop { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.to-svg .to-fade { opacity: 0; }
+.reveal.in .to-draw { animation: toDraw 1.7s cubic-bezier(.65, 0, .35, 1) var(--dl, .15s) both; }
+.reveal.in .to-pop { animation: toPop .85s cubic-bezier(.2, .9, .25, 1.15) calc(var(--i, 0) * .13s + .6s) both; }
+.reveal.in .to-fade { animation: toFade .9s ease var(--dl, 1.2s) both; }
+.to-svg .to-float { animation: toFloat 5.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.9s); }
+.to-svg .to-march { animation: toMarch 1.6s linear infinite; }           /* dotted lines move toward the centre */
+.to-svg .to-ring { transform-box: fill-box; transform-origin: center; animation: toRing 2.8s ease-out 1.6s infinite; }
+.to-svg.is-paused * { animation-play-state: paused !important; }          /* set by useSvgAnimation when off screen */
+@keyframes toDraw { to { stroke-dashoffset: 0; } }
+@keyframes toPop { from { opacity: 0; transform: translateY(16px) scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes toFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes toFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes toMarch { to { stroke-dashoffset: -16; } }
+@keyframes toRing { 0% { opacity: .6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.28); } }
 
 /* Pause decorative infinite animations when the user prefers reduced motion */
 @media (prefers-reduced-motion: reduce) {
