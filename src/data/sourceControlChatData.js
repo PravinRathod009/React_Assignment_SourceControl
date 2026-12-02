@@ -1,10 +1,4 @@
-/**
- * SourceControl AI — Local Suggested Questions & Instant Replies
- * --------------------------------------------------------------
- * Clicking any suggested question resolves directly from this file
- * with ZERO API calls. Only custom typed questions in the input box
- * call your backend API (src/services/chatApi.js).
- */
+
 
 export const CHATBOT_BRAND = {
   name: "SourceControl Assistant",

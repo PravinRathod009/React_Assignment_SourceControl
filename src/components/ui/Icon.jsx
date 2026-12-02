@@ -5,7 +5,7 @@ import {
   Clock, Waypoints, LayoutDashboard,
 } from 'lucide-react'
 
-// Maps the string names used in /src/data to Lucide icons (tree-shaken: only these are bundled).
+
 const MAP = {
   book: BookOpen, shield: ShieldCheck, file: FileText, bulb: Lightbulb, wrench: Wrench, check: CircleCheck,
   stamp: Stamp, send: Send, eye: Eye, refresh: RefreshCw, key: KeyRound, gavel: Gavel, pulse: Activity,

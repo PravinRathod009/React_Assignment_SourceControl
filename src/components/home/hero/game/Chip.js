@@ -7,18 +7,6 @@ const GLITCH_TIME = 0.12 // label scrambles, chip fades, then it breaks
 const SCRAMBLE = '/*_^<~1];{:@#$=|}[%&\\-+>0'
 const scramble = (s) => Array.from(s, (ch) => (ch === ' ' ? ' ' : SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0])).join('')
 
-/**
- * A falling item. Every chip is born at the bottom of the title and is SCANNED once on its way down.
- *   threat: scan -> laser (automatic, tapping just makes it earlier) -> glitch -> fracture
- *   safe  : scan -> "verified" -> keeps flying into its bucket
- * A falling item. Two kinds:
- *   'threat' (red, warning icon)  -> the player must click it before it crosses the breach line
- *   'safe'   (gold, check icon)   -> a verified result; it flies into a bucket on its own
- *
- * A threat's states:  'fall' -> (click) -> 'locked' -> 'glitch' -> destroyed by the scene
- *   locked : laser fires from the title, white square corners close in
- *   glitch : the label turns into random symbols and the chip fades, then it fractures
- */
 export class Chip {
   constructor({ kind, label, x, y, scale, textWidth, target, scanAt, goalX }) {
     this.kind = kind

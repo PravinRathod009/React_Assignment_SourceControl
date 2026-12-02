@@ -3,13 +3,7 @@ import { CircleCheck, CloudOff, RefreshCw, Wifi } from 'lucide-react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { useOnlineStatus } from '../../hooks/useOnlineStatus'
 
-/**
- * Small toast at the bottom of the screen that tells the visitor:
- *   - "New version available"  (with a Reload button)      <- service worker found an update
- *   - "You're offline"                                     <- connection lost, saved copy is showing
- *   - "Back online"                                        <- connection returned
- *   - "Ready to work offline"                              <- first visit finished saving the site
- */
+
 export default function PwaStatus() {
   const online = useOnlineStatus()
   const [backOnline, setBackOnline] = useState(false)
@@ -21,7 +15,7 @@ export default function PwaStatus() {
     updateServiceWorker,
   } = useRegisterSW({
     onRegisteredSW(_url, reg) {
-      // look for a new version once an hour while the tab stays open
+     
       if (reg) setInterval(() => { if (navigator.onLine) reg.update() }, 60 * 60 * 1000)
     },
   })

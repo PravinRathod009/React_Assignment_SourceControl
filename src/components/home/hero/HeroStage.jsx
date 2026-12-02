@@ -9,16 +9,10 @@ import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 const pad = (n) => String(n).padStart(3, '0')
 const BG = 'radial-gradient(ellipse at 50% 28%, #12235a 0%, #0a1335 52%, #060b1e 100%)'
 
-// tiny WebAudio blips: [start frequency Hz, wave, seconds, optional end frequency (sweep)]
+
 const SOUNDS = { ok: [560, 'sine', 0.12], lock: [1600, 'sawtooth', 0.22, 260], block: [220, 'sawtooth', 0.16], breach: [90, 'sawtooth', 0.35] }
 
-/**
- * React side of the hero. It does NOT animate anything itself:
- *   - mounts the <canvas> and hands it to the game (createGame)
- *   - forwards mouse/touch to the game
- *   - shows the three counters (the game reports them through onStats)
- *   - starts/stops the game when the hero is on/off screen
- */
+
 export default function HeroStage() {
   const wrap = useRef(null)
   const canvasRef = useRef(null)

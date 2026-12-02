@@ -26,12 +26,6 @@ function cardSize(n, ns, fs) {
   return { s, w: Math.max(s * 1.15, n.label.length * fs * 0.58 + 18), h: s * 1.3 }
 }
 
-/**
- * Data-driven SVG graph.
- *   nodes: [{id, x, y, label, icon, tone, size}]     edges: [{from, to, color, dir, label, flow, dur}]
- * Every edge is a dashed line whose dashes march in the flow direction (CSS .edge) and carries small dots that
- * travel from `from` to `to` (<FlowDot/>). Edges marked `flow` carry two dots, others one.
- */
 export default function Graph({ nodes, edges, viewBox, title, className = '', fs = 9, efs = 8, ns = 40 }) {
   const ref = useRef(null)
   const run = useSvgAnimation(ref) // dots only move while this graph is on screen

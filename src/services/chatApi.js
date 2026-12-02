@@ -1,24 +1,11 @@
-/**
- * SourceControl AI — Chat & Lead Capture API Client
- * -------------------------------------------------
- * Only invoked when:
- *   1. User types a custom question in the <input> box -> sendChatMessage()
- *   2. User submits Name / Email / Phone after the first API reply -> submitLeadDetails()
- *
- * When your backend is ready, add to your Vite .env file:
- *   VITE_CHAT_API_URL=https://your-backend-url.vercel.app
- */
+
 
 const API_BASE_URL = (import.meta.env.VITE_CHAT_API_URL || "").replace(
   /\/+$/,
   ""
 );
 
-/**
- * Calls your backend API for custom user questions typed into the input field.
- * Expected endpoint: POST ${API_BASE_URL}/api/chat
- * Expected JSON response: { success: true, reply: "..." } (or { reply: "..." })
- */
+
 export async function sendChatMessage({ message, history = [] }) {
   if (!API_BASE_URL) {
     // Graceful placeholder response until VITE_CHAT_API_URL is configured
@@ -56,10 +43,7 @@ export async function sendChatMessage({ message, history = [] }) {
   };
 }
 
-/**
- * Submits visitor lead details (Name, Email, Phone) collected after the first custom API reply.
- * Expected endpoint: POST ${API_BASE_URL}/api/leads
- */
+
 export async function submitLeadDetails({ name, email, phone, firstQuestion }) {
   const payload = {
     name: name.trim(),
@@ -71,7 +55,7 @@ export async function submitLeadDetails({ name, email, phone, firstQuestion }) {
   };
 
   if (!API_BASE_URL) {
-    // Store locally while testing without backend so the UI flow works end-to-end
+  
     try {
       sessionStorage.setItem("sc_chatbot_lead", JSON.stringify(payload));
     } catch {

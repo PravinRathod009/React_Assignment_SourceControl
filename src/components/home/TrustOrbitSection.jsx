@@ -2,12 +2,7 @@ import Reveal from '../ui/Reveal'
 import TrustOrbit from '../graphics/TrustOrbit'
 import { COMPACT, ORBIT_COPY, WIDE } from '../../data/trustOrbit'
 
-/**
- * "AI Should Earn Your Trust." — sits directly above the existing Trust section (nothing there was changed).
- * Heading + text fade up with <Reveal/>; the diagram (components/graphics/TrustOrbit.jsx) animates itself
- * the moment this block scrolls into view (the `.reveal.in` class that <Reveal/> adds is the trigger).
- * Two copies of the diagram are rendered: a wide one (md and up) and a compact one for phones.
- */
+
 export default function TrustOrbitSection() {
   return (
     <section id="ai-trust" aria-labelledby="ai-trust-title" className="relative scroll-mt-28 overflow-hidden bg-gradient-to-b from-[#fff0e2] via-[#fff7f0] to-white pt-12 md:pt-16">

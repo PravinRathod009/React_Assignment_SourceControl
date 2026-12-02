@@ -1,5 +1,4 @@
-// Builds the "code symbols" picture that shows INSIDE the gold title letters.
-// It is a tiny SVG (a tile of random symbols) turned into a data-URI, so it needs no image file.
+
 const SYMBOLS = '/*_^<~1];{:@#$=|}[%&\\-+>0.'
 const esc = (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] || c)
 

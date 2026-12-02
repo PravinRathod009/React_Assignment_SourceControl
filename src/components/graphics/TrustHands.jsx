@@ -1,18 +1,7 @@
 import robotImg from '../../assets/trust-robot.webp'
 import peopleImg from '../../assets/trust-people.webp'
 
-/**
- * The robot and the three people from the reference picture, as transparent cut-outs (src/assets/*.webp).
- * They live INSIDE the diagram's SVG, so they scale with it and share its coordinates.
- *
- * Motion (SVG built-ins, no JavaScript per frame):
- *   - the robot and the woman's reaching hand glide toward each other and back (animateTransform, spline easing)
- *   - a spark where the fingertips meet swells and fades, with three sparkles floating up
- *
- *   art   : { robot:{x,y,w,h,dx}, people:{...} }  (from data/trustOrbit.js)
- *   x, y  : where the two hands meet
- *   k     : size multiplier for the spark
- */
+
 const EASE = '0.45 0 0.55 1;0.45 0 0.55 1'
 
 function Glide({ dx, dur = 3.6 }) {

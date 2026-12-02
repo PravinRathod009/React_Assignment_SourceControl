@@ -5,11 +5,10 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   plugins: [
     react(),
-    // Offline support: at build time this lists every file the site needs (JS, CSS, fonts, icons, index.html)
-    // and generates a service worker that saves them in the browser's cache on the first visit.
+    
     VitePWA({
-      registerType: 'prompt', // a new version waits until the visitor taps "Reload" (see PwaStatus.jsx)
-      injectRegister: false, // we register it ourselves with useRegisterSW
+      registerType: 'prompt', 
+      injectRegister: false, 
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'robots.txt'],
       manifest: {
         name: 'SourceControl',
@@ -27,7 +26,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        navigateFallback: '/index.html', // /contact (or any page) opened offline still gets the app
+        navigateFallback: '/index.html', // /
         cleanupOutdatedCaches: true,
         clientsClaim: true,
       },
@@ -38,7 +37,7 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        // Keep vendor code in its own long-cached chunk
+        
         manualChunks: { react: ['react', 'react-dom', 'react-router-dom'] },
       },
     },

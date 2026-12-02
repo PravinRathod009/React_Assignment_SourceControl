@@ -4,21 +4,7 @@ import FlowDot from './FlowDot'
 import TrustHands from './TrustHands'
 import { useSvgAnimation } from '../../hooks/useSvgAnimation'
 
-/**
- * The animated "AI Trust" diagram: five pillars on an arc, three side cards, the dark "AI Trust" card,
- * and the robot reaching toward the people.
- *
- * How the motion works (read this when you explain it):
- *   1. ENTRANCE (CSS, runs once when the section scrolls into view): the arc draws itself with
- *      stroke-dashoffset, then every pillar/card/center pops in one after another (--i = order).
- *   2. MOTION PATH (SVG <animateMotion>): glowing dots travel along each dotted connector toward the
- *      centre, and one bright orb glides along the arc and back with an ease-in/ease-out curve.
- *   3. IDLE LIFE (CSS): pillars float gently, the centre card gives off a slow pulse ring, the dotted
- *      lines march toward the centre, and the robot and the people glide toward each other (see TrustHands.jsx).
- * Everything pauses when the diagram is off screen or the visitor prefers reduced motion.
- *
- * Positions come from data/trustOrbit.js, so the same component draws the wide and the phone layout.
- */
+
 
 const ICONS = { lock: Lock, scale: Scale, search: Search, shield: ShieldCheck, users: Users }
 const ORANGE = '#ff7a1a'

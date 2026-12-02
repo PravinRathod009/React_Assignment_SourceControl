@@ -3,16 +3,16 @@ import { Link } from 'react-router-dom'
 import Reveal from '../ui/Reveal'
 import Graph from '../graphics/Graph'
 import { SMALL_MAP, SMALL_MAP_M } from '../graphics/maps'
-import { TRUST } from '../../data/home'
+// import { TRUST } from '../../data/home'
 
 export default function TrustSection() {
   return (
     <section id="trust" className="relative scroll-mt-28 bg-gradient-to-b from-sand to-page pb-16 pt-14 md:pb-24 md:pt-20">
       <div className="container">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-semibold leading-[1.1] md:text-6xl">{TRUST.title}</h2>
-          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted md:text-base">{TRUST.body}</p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          {/* <h2 className="text-4xl font-semibold leading-[1.1] md:text-6xl">{TRUST.title}</h2>
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted md:text-base">{TRUST.body}</p> */}
+          <div className="mt-0 flex flex-wrap items-center justify-center gap-3">
             <Link to="/contact" className="btn btn-primary">Start with Canvas <ArrowRight size={15} /></Link>
             <Link to="/contact" className="btn btn-ghost">Explore SourceControl for Business</Link>
           </div>

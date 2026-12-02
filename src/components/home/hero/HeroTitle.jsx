@@ -1,14 +1,7 @@
 import { useMemo } from 'react'
 import { glyphTexture } from './glyphTexture'
 
-/**
- * "SourceControl" in gold with code symbols visible inside the letters.
- * The trick is CSS `background-clip: text` (see .hero-wordmark in styles/index.css):
- *   1. the heading gets a background = symbol picture on top of a gold gradient
- *   2. `background-clip: text` cuts that background to the shape of the letters
- *   3. `color: transparent` lets the background show through
- * On phones the two words stack ("Source" / "Control"); from md up they sit on one line.
- */
+
 export default function HeroTitle({ paused = false }) {
   const glyphs = useMemo(glyphTexture, [])
   return (

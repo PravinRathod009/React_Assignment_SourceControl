@@ -109,10 +109,6 @@ const ChatBot = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping, submittedLead, leadDismissed, isOpen]);
 
-  /**
-   * 1. SUGGESTED QUESTION CLICK — Purely local from `src/data/sourceControlChatData.js`
-   *    NO API call is made here.
-   */
   const handleSuggestionClick = (qaItem) => {
     if (isTyping || !qaItem) return;
 
@@ -143,10 +139,7 @@ const ChatBot = () => {
     }, 360);
   };
 
-  /**
-   * 2. CUSTOM INPUT SUBMIT — Calls backend API (`sendChatMessage`)
-   *    After the FIRST input question receives its API reply, prompts for Name, Email & Phone.
-   */
+
   const handleCustomSubmit = async (e) => {
     e.preventDefault();
     const trimmed = input.trim();
@@ -187,7 +180,7 @@ const ChatBot = () => {
       setMessages((prev) => [...prev, apiReplyMsg]);
       setIsTyping(false);
 
-      // Trigger Name / Email / Phone capture right after the FIRST custom input API reply
+   
       if (shouldAskLeadAfterReply) {
         setHasTriggeredLead(true);
         setFirstApiQuestion(trimmed);
@@ -225,9 +218,7 @@ const ChatBot = () => {
     }
   };
 
-  /**
-   * 3. LEAD CAPTURE HANDLERS (Name, Email, Phone)
-   */
+ 
   const handleLeadSubmit = async ({ name, email, phone }) => {
     setIsSubmittingLead(true);
     try {

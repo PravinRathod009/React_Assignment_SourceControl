@@ -1,14 +1,3 @@
-/**
- * Data for the "AI Should Earn Your Trust" diagram (components/graphics/TrustOrbit.jsx).
- * Two layouts share the same words: WIDE (tablet/desktop) and COMPACT (phones).
- * Every number is a position in that layout's SVG viewBox, so nothing here depends on screen size.
- *
- *   arc    : an ellipse the five round "pillars" sit on (angles in degrees, 90 = top)
- *   center : the dark "AI Trust" card all lines run into
- *   cards  : three square side cards
- *   hands  : where the robot's hand and the woman's hand meet (the spark)
- *   art    : the robot and the people (cut-outs of the reference picture): position, size, glide distance
- */
 
 export const ORBIT_COPY = {
   title: 'AI Should Earn Your',
